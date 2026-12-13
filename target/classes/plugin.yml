@@ -1,0 +1,365 @@
+name: SheepUtil
+version: '1.4.0'
+main: com.sheeputil.SheepUtil
+api-version: '26.4'
+description: All-in-one server utilities - punishments, homes, tpa, economy, bank, jobs, blackjack, events and more.
+authors: [SheepUtil]
+softdepend: [PlaceholderAPI, LuckPerms]
+
+commands:
+  # ---- Punishments ----
+  ban:
+    description: Permanently ban a player
+    usage: "/ban <player> [reason] [-s]"
+    permission: sheeputil.ban
+  tempban:
+    description: Temporarily ban a player
+    usage: "/tempban <player> <duration> [reason] [-s]"
+    permission: sheeputil.tempban
+  ipban:
+    description: Permanently IP-ban a player or IP
+    usage: "/ipban <player|ip> [reason] [-s]"
+    aliases: [banip]
+    permission: sheeputil.ipban
+  tempipban:
+    description: Temporarily IP-ban a player or IP
+    usage: "/tempipban <player|ip> <duration> [reason] [-s]"
+    permission: sheeputil.ipban
+  unban:
+    description: Unban a player
+    usage: "/unban <player>"
+    aliases: [pardon]
+    permission: sheeputil.unban
+  unbanip:
+    description: Remove an IP ban
+    usage: "/unbanip <player|ip>"
+    aliases: [pardonip]
+    permission: sheeputil.unban
+  mute:
+    description: Permanently mute a player
+    usage: "/mute <player> [reason] [-s]"
+    permission: sheeputil.mute
+  tempmute:
+    description: Temporarily mute a player
+    usage: "/tempmute <player> <duration> [reason] [-s]"
+    permission: sheeputil.mute
+  unmute:
+    description: Unmute a player
+    usage: "/unmute <player>"
+    permission: sheeputil.mute
+  kick:
+    description: Kick a player
+    usage: "/kick <player> [reason] [-s]"
+    permission: sheeputil.kick
+  warn:
+    description: Warn a player
+    usage: "/warn <player> [reason] [-s]"
+    permission: sheeputil.warn
+  history:
+    description: View a player's punishment history
+    usage: "/history <player>"
+    aliases: [punishments, checkban]
+    permission: sheeputil.history
+
+  # ---- General ----
+  vote:
+    description: Show the voting websites
+    permission: sheeputil.vote
+  discord:
+    description: Show the Discord link
+    aliases: [dc]
+  web:
+    description: Show the website link
+    aliases: [website, site]
+  nucord:
+    description: Show the Nucord link
+  home:
+    description: Teleport to a home
+    usage: "/home [name]"
+    permission: sheeputil.home
+  sethome:
+    description: Set a home
+    usage: "/sethome [name]"
+    permission: sheeputil.home
+  delhome:
+    description: Delete a home
+    usage: "/delhome <name>"
+    permission: sheeputil.home
+  homes:
+    description: List your homes
+    permission: sheeputil.home
+  tpa:
+    description: Request to teleport to a player
+    usage: "/tpa <player>"
+    aliases: [tpask]
+    permission: sheeputil.tpa
+  tpahere:
+    description: Request a player to teleport to you
+    usage: "/tpahere <player>"
+    permission: sheeputil.tpa
+  tpaccept:
+    description: Accept a teleport request
+    usage: "/tpaccept [player]"
+    aliases: [tpyes]
+    permission: sheeputil.tpa
+  tpdeny:
+    description: Deny a teleport request
+    usage: "/tpdeny [player]"
+    aliases: [tpno]
+    permission: sheeputil.tpa
+  tpacancel:
+    description: Cancel your outgoing teleport requests
+    permission: sheeputil.tpa
+  vanish:
+    description: Toggle vanish
+    usage: "/vanish [player]"
+    aliases: [v]
+    permission: sheeputil.vanish
+  playtime:
+    description: Show playtime
+    usage: "/playtime [player]"
+    aliases: [pt]
+    permission: sheeputil.playtime
+  playtop:
+    description: Playtime leaderboard
+    usage: "/playtop [page]"
+    aliases: [playtimetop, pttop]
+    permission: sheeputil.playtime
+  event:
+    description: Scoreboard events
+    usage: "/event <top|toggle|info|start|preset|stop|cancel>"
+    aliases: [events]
+    permission: sheeputil.event
+  invsee:
+    description: View and edit a player's inventory (works offline)
+    usage: "/invsee <player>"
+    permission: sheeputil.invsee
+  rtp:
+    description: Teleport to a random location
+    aliases: [randomtp, wild]
+    permission: sheeputil.rtp
+  warp:
+    description: Teleport to a warp (no name = list the warps)
+    usage: "/warp [name]"
+    permission: sheeputil.warp
+  warps:
+    description: List the warps
+    aliases: [warplist]
+    permission: sheeputil.warp
+  setwarp:
+    description: Create a warp where you stand (or move an existing one)
+    usage: "/setwarp <name>"
+    aliases: [createwarp]
+    permission: sheeputil.setwarp
+  delwarp:
+    description: Delete a warp
+    usage: "/delwarp <name>"
+    aliases: [deletewarp, removewarp]
+    permission: sheeputil.setwarp
+  spawn:
+    description: Teleport to spawn (the warp named in warps.spawn-warp)
+    permission: sheeputil.spawn
+  back:
+    description: Go back to where you were before your last teleport or death
+    aliases: [return]
+    permission: sheeputil.back
+  enderchest:
+    description: Open your ender chest, or someone else's (staff)
+    usage: "/ec [player]"
+    aliases: [ec, echest]
+    permission: sheeputil.enderchest
+  portalwand:
+    description: Make command portals (wand, set, list, delete)
+    usage: "/portalwand [set <nether|end> <command>|list|delete [name]]"
+    aliases: [pwand, portals]
+    permission: sheeputil.portalwand
+
+  # ---- Economy ----
+  balance:
+    description: Check your balance
+    usage: "/balance [player]"
+    aliases: [bal, money]
+    permission: sheeputil.balance
+  pay:
+    description: Pay another player
+    usage: "/pay <player> <amount>"
+    permission: sheeputil.pay
+  baltop:
+    description: Richest players
+    usage: "/baltop [page]"
+    aliases: [balancetop, moneytop]
+    permission: sheeputil.balance
+  eco:
+    description: Admin economy command
+    usage: "/eco <give|take|set|reset> <player> [amount]"
+    aliases: [economy]
+    permission: sheeputil.eco
+  bank:
+    description: Open the diamond bank
+    aliases: [shop, sell]
+    permission: sheeputil.bank
+  job:
+    description: Post that you're looking for work and manage offers
+    usage: "/job [post <wage> <work type>|remove|offers|active]"
+    aliases: [jobs, work]
+    permission: sheeputil.job
+  hire:
+    description: Hire players who are looking for work
+    usage: "/hire [hires]"
+    permission: sheeputil.hire
+  blackjack:
+    description: Play blackjack
+    usage: "/blackjack [bet]"
+    aliases: [bj, 21]
+    permission: sheeputil.blackjack
+
+  # ---- Personal settings ----
+  nick:
+    description: Set a nickname (colours, formats and &#RRGGBB hex allowed, not &k)
+    usage: "/nick <name|off>"
+    aliases: [nickname]
+    permission: sheeputil.nick
+  resetnick:
+    description: Remove your nickname (staff can remove anyone's)
+    usage: "/resetnick [player]"
+    aliases: [unnick]
+    permission: sheeputil.nick
+  realname:
+    description: Find out who is behind a nickname
+    usage: "/realname <nickname>"
+    aliases: [realnick]
+    permission: sheeputil.realname
+  pvp:
+    description: Turn PvP on or off for yourself
+    usage: "/pvp [on|off]"
+    permission: sheeputil.pvp
+  keepinv:
+    description: Turn keep inventory on or off for yourself
+    usage: "/keepinv [on|off]"
+    aliases: [keepinventory]
+    permission: sheeputil.keepinv
+  settings:
+    description: Open your settings (PvP, keep inventory, nickname, scoreboard)
+    aliases: [options, prefs, preferences]
+    permission: sheeputil.settings
+
+  sheeputil:
+    description: SheepUtil admin command
+    usage: "/sheeputil <reload|job|interest|website>"
+    aliases: [su]
+    permission: sheeputil.admin
+
+permissions:
+  sheeputil.*:
+    description: Everything
+    default: op
+    children:
+      sheeputil.player: true
+      sheeputil.staff: true
+      sheeputil.admin: true
+  sheeputil.player:
+    description: All normal player features
+    default: true
+    children:
+      sheeputil.vote: true
+      sheeputil.home: true
+      sheeputil.warp: true
+      sheeputil.spawn: true
+      sheeputil.back: true
+      sheeputil.back.death: true
+      sheeputil.tpa: true
+      sheeputil.playtime: true
+      sheeputil.playtime.others: true
+      sheeputil.event: true
+      sheeputil.rtp: true
+      sheeputil.balance: true
+      sheeputil.balance.others: true
+      sheeputil.pay: true
+      sheeputil.bank: true
+      sheeputil.job: true
+      sheeputil.hire: true
+      sheeputil.blackjack: true
+      sheeputil.nick: true
+      sheeputil.realname: true
+      sheeputil.pvp: true
+      sheeputil.keepinv: true
+      sheeputil.settings: true
+  sheeputil.staff:
+    description: Moderation features
+    default: op
+    children:
+      sheeputil.ban: true
+      sheeputil.tempban: true
+      sheeputil.ipban: true
+      sheeputil.unban: true
+      sheeputil.mute: true
+      sheeputil.kick: true
+      sheeputil.warn: true
+      sheeputil.history: true
+      sheeputil.punish.notify: true
+      sheeputil.vanish: true
+      sheeputil.vanish.see: true
+      sheeputil.vanish.others: true
+      sheeputil.invsee: true
+      sheeputil.invsee.edit: true
+      sheeputil.invsee.offline: true
+      sheeputil.teleport.bypass: true
+      sheeputil.rtp.bypass: true
+      sheeputil.nick.others: true
+  sheeputil.nick.others:
+    description: Change or remove other players' nicknames (/nick <player> <name>, /resetnick <player>)
+    default: op
+  sheeputil.chat.color:
+    description: Use &a..&f colour codes in chat messages
+    default: op
+  sheeputil.chat.format:
+    description: Use &l &o &n &m in chat messages
+    default: op
+  sheeputil.chat.hex:
+    description: Use &#RRGGBB hex colours in chat messages
+    default: op
+  sheeputil.chat.magic:
+    description: Use &k (obfuscated) in chat messages
+    default: false
+  sheeputil.admin:
+    description: Admin features (reload, economy admin, events)
+    default: op
+    children:
+      sheeputil.eco: true
+      sheeputil.event.admin: true
+      sheeputil.homes.unlimited: true
+      sheeputil.setwarp: true
+      sheeputil.portalwand: true
+      sheeputil.enderchest.others.edit: true
+      sheeputil.warp.all: true
+  sheeputil.punish.exempt:
+    description: Cannot be punished by other staff
+    default: false
+  sheeputil.portalwand:
+    description: Get the portal wand and create / delete command portals
+    default: op
+  sheeputil.setwarp:
+    description: Create, move and delete warps (/setwarp, /delwarp)
+    default: op
+  sheeputil.warp.all:
+    description: Use every warp when warps.per-warp-permissions is on (otherwise sheeputil.warp.<name>)
+    default: op
+  sheeputil.enderchest:
+    description: Open your own ender chest anywhere with /ec
+    default: op
+  sheeputil.enderchest.others:
+    description: View other players' ender chests with /ec <player>
+    default: op
+    children:
+      sheeputil.enderchest: true
+  sheeputil.enderchest.others.edit:
+    description: Take or add items in other players' ender chests
+    default: op
+    children:
+      sheeputil.enderchest.others: true
+  sheeputil.back.death:
+    description: /back can return to where you died
+    default: true
+  sheeputil.homes.unlimited:
+    description: Unlimited homes (otherwise use sheeputil.homes.<number>)
+    default: op
