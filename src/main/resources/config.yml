@@ -1,0 +1,379 @@
+# ==========================================================
+#                    SheepUtil configuration
+#  All chat text / GUI text lives in messages.yml
+#  Text uses MiniMessage (https://docs.advntr.dev/minimessage/format)
+#  Legacy &a / &#RRGGBB colour codes also work.
+#  Reload with /sheeputil reload
+#  New settings from plugin updates are added to this file automatically
+#  (your own values are kept; the old file is saved as config.yml.backup).
+# ==========================================================
+
+database:
+  # mysql (recommended for production) or sqlite (local file, handy for testing)
+  type: mysql
+  host: localhost
+  port: 3306
+  database: minecraft
+  username: root
+  password: ""
+  use-ssl: false
+  pool-size: 6
+  table-prefix: "sheeputil_"
+  # If the database can't be reached when a player joins, refuse the login
+  # (otherwise banned players could slip in while the database is down)
+  deny-login-on-error: true
+
+teleport:
+  # Seconds players must stand still before /home, /warp, /spawn, /back, /tpa, /rtp teleport. 0 = instant
+  # Bypass permission: sheeputil.teleport.bypass
+  warmup-seconds: 3
+  cancel-on-move: true
+
+homes:
+  # Default number of homes. Give sheeputil.homes.<number> for more (e.g. sheeputil.homes.10)
+  # or sheeputil.homes.unlimited
+  default-limit: 3
+
+warps:
+  # /spawn goes to the warp with this name. Set it with: /setwarp spawn
+  # (until then /spawn uses the main world's spawn point)
+  spawn-warp: spawn
+  # true = players need sheeputil.warp.<name> for each warp (or sheeputil.warp.all)
+  per-warp-permissions: false
+
+portals:
+  # Command portals made with /portalwand (saved in portals.yml)
+  # Seconds before the same player can use a portal again
+  cooldown-seconds: 3
+  # Biggest portal allowed (blocks between the two corners)
+  max-blocks: 1000
+  # Teleports started by a portal (e.g. /rtp) happen right away, without the teleport warmup
+  skip-teleport-warmup: true
+
+back:
+  # /back also returns players to where they died (permission sheeputil.back.death)
+  on-death: true
+
+tpa:
+  expire-seconds: 60
+  cooldown-seconds: 10
+
+vote:
+  sites:
+    - name: "PlanetMinecraft"
+      url: "https://www.planetminecraft.com/server/your-server/vote/"
+    - name: "Minecraft-Server-List"
+      url: "https://minecraft-server-list.com/server/00000/vote/"
+    - name: "TopG"
+      url: "https://topg.org/minecraft-servers/server-00000"
+
+# Commands that show a message with a link. {link} is replaced with the link below.
+# /discord, /web and /nucord are built in. Add any other name here (e.g. store, rules) and it becomes
+# a command automatically after a restart. Optional: permission, aliases (aliases only for extra commands).
+link-commands:
+  discord:
+    link: "https://discord.gg/your-invite"
+    message:
+      - "{prefix}<#5865F2><bold>Discord</bold> <gray>» <white>Join our community: <click:open_url:'{link}'><hover:show_text:'<gray>Click to open'><aqua><u>{link}</u></aqua></hover></click>"
+  web:
+    link: "https://your-server.com"
+    message:
+      - "{prefix}<green><bold>Website</bold> <gray>» <white>Visit us at <click:open_url:'{link}'><hover:show_text:'<gray>Click to open'><aqua><u>{link}</u></aqua></hover></click>"
+  nucord:
+    link: "https://nucord.example/your-server"
+    message:
+      - "{prefix}<light_purple><bold>Nucord</bold> <gray>» <white>Find us on Nucord: <click:open_url:'{link}'><hover:show_text:'<gray>Click to open'><aqua><u>{link}</u></aqua></hover></click>"
+
+punishments:
+  # Announce punishments to the whole server. Staff with sheeputil.punish.notify always see them.
+  # Add -s to any punishment command to make it silent.
+  broadcast: true
+  default-reason: "No reason specified"
+  # Commands muted players can't use
+  muted-blocked-commands: [msg, tell, w, whisper, me, r, reply, say, mail, pm, m, t, emsg, etell]
+
+vanish:
+  hide-join-quit-messages: true
+  # Show a fake leave/join message to normal players when toggling vanish
+  fake-messages: true
+  prevent-item-pickup: true
+  prevent-mob-targeting: true
+  action-bar-reminder: true
+
+playtime:
+  save-interval-minutes: 5
+  top-size: 10
+
+rtp:
+  # Only overworld worlds are allowed
+  world: world
+  min-radius: 300
+  max-radius: 5000
+  # Centre around the world spawn (false = around 0,0)
+  center-on-spawn: true
+  max-attempts: 25
+  cooldown-seconds: 300
+  cost: 0
+  # Biomes whose name contains any of these words are skipped
+  blocked-biomes: [ocean, river, beach]
+  # Never land on these blocks
+  unsafe-blocks: [LAVA, WATER, MAGMA_BLOCK, CACTUS, FIRE, SOUL_FIRE, CAMPFIRE, SOUL_CAMPFIRE, POWDER_SNOW, SWEET_BERRY_BUSH, WITHER_ROSE, POINTED_DRIPSTONE, KELP, KELP_PLANT, SEAGRASS, TALL_SEAGRASS, BUBBLE_COLUMN, ICE, PACKED_ICE, BLUE_ICE]
+
+economy:
+  starting-balance: 500
+  # Java DecimalFormat pattern
+  currency-format: "$#,##0.00"
+  min-pay: 1
+  baltop-size: 10
+
+bank:
+  # $ a player gets for each diamond they put in
+  sell-price: 1000
+  # $ a player pays for each diamond they take out
+  buy-price: 1000
+  # Also accept diamond blocks (worth 9 diamonds) when depositing
+  accept-diamond-blocks: true
+  # Quick-buy buttons in the withdraw menu
+  withdraw-amounts: [1, 8, 16, 32, 64]
+
+interest:
+  enabled: true
+  # Yearly interest rate (APY) - real savings accounts are around 3-5%
+  annual-rate-percent: 4.5
+  # How often interest is paid out (minutes)
+  interval-minutes: 60
+  # How many "real minutes" each payout interval counts as, times this.
+  # 1.0 = realistic real-time interest. 24.0 = each real hour counts as a day (24x faster).
+  time-scale: 1.0
+  # Balances below this earn nothing
+  min-balance: 100
+  # Only the first $X of a balance earns interest
+  max-balance: 1000000
+  # Only pay interest to players who are online at payout time
+  online-only: false
+  # Tell online players how much they earned
+  notify: true
+
+blackjack:
+  min-bet: 10
+  max-bet: 10000
+  decks: 6
+  # Natural blackjack pays 3:2
+  blackjack-payout: 1.5
+  dealer-hits-soft-17: false
+  # Chip buttons in the bet menu (left click adds, right click removes)
+  chips: [10, 50, 100, 500, 1000, 5000]
+
+jobs:
+  min-wage: 1
+  max-wage: 1000000
+  max-work-type-length: 32
+  max-description-length: 120
+  # Pending (not yet accepted) offers are refunded after this many hours
+  offer-expire-hours: 72
+  # Remove a worker's "looking for work" post when they accept an offer
+  remove-listing-when-hired: false
+  # Broadcast "X is looking for work!" when someone posts
+  announce-new-listings: true
+
+events:
+  # Blocks a player placed don't count for MINE events (stops place/break farming)
+  ignore-placed-blocks: true
+  # Don't count actions done in creative mode
+  ignore-creative: true
+  # Rewards for the top players when an event ends ({player} = winner name)
+  rewards:
+    1:
+      money: 10000
+      commands: []
+    2:
+      money: 5000
+      commands: []
+    3:
+      money: 2500
+      commands: []
+  # Ready-made events: /event preset <name>
+  # Types: MINE (blocks broken), PLACE (blocks placed), KILL (mobs killed), FISH (items fished), PLAYERKILL
+  # targets: block / entity / item names, or ANY. KILL also supports ANIMALS and MONSTERS.
+  # duration: e.g. 30m, 1h, 2d
+  presets:
+    stone:
+      name: "Stone Mining Frenzy"
+      type: MINE
+      targets: [STONE, COBBLESTONE, DEEPSLATE, COBBLED_DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF]
+      duration: 1h
+    ores:
+      name: "Ore Rush"
+      type: MINE
+      targets: [COAL_ORE, DEEPSLATE_COAL_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE]
+      duration: 1h
+    animals:
+      name: "Animal Hunter"
+      type: KILL
+      targets: [ANIMALS]
+      duration: 30m
+    monsters:
+      name: "Monster Slayer"
+      type: KILL
+      targets: [MONSTERS]
+      duration: 1h
+    fishing:
+      name: "Fishing Contest"
+      type: FISH
+      targets: [ANY]
+      duration: 30m
+    lumberjack:
+      name: "Lumberjack"
+      type: MINE
+      targets: [OAK_LOG, SPRUCE_LOG, BIRCH_LOG, JUNGLE_LOG, ACACIA_LOG, DARK_OAK_LOG, MANGROVE_LOG, CHERRY_LOG, PALE_OAK_LOG]
+      duration: 45m
+
+# Sidebar scoreboard. Placeholders: {player} {nickname} {online} {max_players} {session} {playtime}
+# {balance} {ping} {world} {tps} {pvp} {keepinv} {lp_prefix} {lp_suffix} {lp_group}
+# {event_name} {event_time_left} {event_score} {event_rank}
+# PlaceholderAPI %placeholders% also work if PlaceholderAPI is installed.
+scoreboard:
+  enabled: true
+  update-ticks: 20
+  # Board shown when no event is running
+  idle:
+    enabled: true
+    title: "<gradient:#7CFC00:#00C8FF><bold>SHEEP SERVER</bold></gradient>"
+    lines:
+      - "<dark_gray><st>                    </st>"
+      - "<white>Player: <green>{player}"
+      - "<white>Balance: <gold>{balance}"
+      - " "
+      - "<white>Session: <aqua>{session}"
+      - "<white>Playtime: <aqua>{playtime}"
+      - "  "
+      - "<white>Online: <green>{online}<gray>/{max_players}"
+      - "<white>Ping: <green>{ping}ms"
+      - "<dark_gray><st>                    </st> "
+  # Board shown while an event is running
+  event:
+    title: "<gradient:#FFD700:#FF8C00><bold>EVENT</bold></gradient>"
+    top-size: 10
+    header:
+      - "<yellow><bold>{event_name}"
+      - "<gray>Ends in <white>{event_time_left}"
+      - " "
+    entry: "<gold>#{rank} <white>{player} <dark_gray>» <green>{score}"
+    empty: "<gray>No scores yet!"
+    footer:
+      - "  "
+      - "<white>You: <green>{event_score} <gray>(#{event_rank})"
+      - "<dark_gray>/event toggle to hide"
+
+# Tab list. Same placeholders as the scoreboard.
+tab:
+  enabled: true
+  update-ticks: 40
+  header:
+    - " "
+    - "<gradient:#7CFC00:#00C8FF><bold>SHEEP SERVER</bold></gradient>"
+    - "<gray>Welcome, <white>{player}<gray>!"
+    - " "
+  footer:
+    - " "
+    - "<gray>Online: <green>{online}<gray>/{max_players}  <dark_gray>|  <gray>Ping: <green>{ping}ms  <dark_gray>|  <gray>TPS: <green>{tps}"
+    - "<gray>Session: <aqua>{session}  <dark_gray>|  <gray>Balance: <gold>{balance}"
+    - "<yellow>/vote <gray>for rewards!"
+    - " "
+  # Show the LuckPerms prefix / suffix before and after names in the tab list
+  # (only used when player-name-format below is off)
+  show-prefix: true
+  # Change how names look in the tab list. {nickname} = the player's /nick (or real name).
+  # Example with the LuckPerms prefix: "{lp_prefix}{nickname}{lp_suffix}"
+  # When this is off, nicknames (and prefixes, see show-prefix) are shown in the tab list automatically.
+  player-name-format:
+    enabled: false
+    format: "<green>{nickname}"
+
+# Chat format. Turn this off if another chat plugin (LPC, EssentialsX Chat, ...) should do it instead.
+#
+# Placeholders:
+#   {prefix} {suffix} {group}  LuckPerms prefix / suffix / main group (set with: lp group donator meta setprefix 100 "&6[Donator] ")
+#   {nickname}                 the /nick (or real name) - hover over it in chat to see name-hover below
+#   {player}                   real name          {message}  what they typed
+#   {world} {balance} {playtime} {ping} {pvp} {keepinv}  and the other scoreboard placeholders
+#   %placeholders%             any PlaceholderAPI placeholder, e.g. %luckperms_prefix% %vault_eco_balance%
+# Colours: &a &l ...  hex &#FF8800  or MiniMessage: <gold> <bold> <#FF8800> <gradient:#7CFC00:#00C8FF>text</gradient>
+chat:
+  enabled: true
+  format: "{prefix}{nickname}{suffix}<dark_gray> » </dark_gray><white>{message}"
+  # A different format for some LuckPerms groups (main group, or the first group here the player is in).
+  # Delete or add lines as you like.
+  group-formats:
+    admin: "<red><bold>ADMIN</bold></red> {prefix}{nickname}<dark_gray> » </dark_gray><white>{message}"
+  # Shown when someone hovers over a name in chat (empty list [] = nothing)
+  name-hover:
+    - "<white>{nickname}"
+    - "<gray>Real name: <white>{player}"
+    - "<gray>Balance: <gold>{balance}"
+    - "<gray>Playtime: <aqua>{playtime}"
+    - "<yellow>Click to send a message"
+  # Clicking a name puts this in the chat box ("" = nothing)
+  name-click: "/msg {player} "
+  # Players can colour their own messages with permissions:
+  #   sheeputil.chat.color (&a..&f), sheeputil.chat.format (&l &o &n &m), sheeputil.chat.hex (&#FF8800),
+  #   sheeputil.chat.magic (&k). Example perk: lp group donator permission set sheeputil.chat.color true
+
+# /nick - shown in chat and in the tab list (the name tag above the head stays the real name)
+nick:
+  # Colour codes &0-&f, formats &l &m &n &o &r and hex &#RRGGBB. &k (obfuscated) is never allowed.
+  allow-colors: true
+  allow-formats: true
+  allow-hex: true
+  # Length without colour codes
+  min-length: 3
+  max-length: 16
+  # Which characters the name itself may use (Java regex)
+  allowed-characters: "[A-Za-z0-9_]+"
+  # Don't allow a nickname that is another player's real name or nickname
+  unique: true
+  # Put in front of every nickname so people can tell it's a nickname, e.g. "&7~". Empty = nothing.
+  prefix: ""
+
+# /pvp - players can only hurt each other when BOTH have PvP on
+pvp:
+  # PvP for players who never used /pvp
+  default: false
+  # After hitting / being hit by a player, wait this long before you can turn PvP off
+  # (or keep-inventory on). Stops people escaping a fight.
+  combat-lock-seconds: 15
+
+# /keepinv - keep your items when you die.
+# Leave the world's keepInventory gamerule OFF (false) - this setting decides per player.
+keep-inventory:
+  # Keep inventory for players who never used /keepinv
+  default: true
+  # Also keep your levels (no XP dropped)
+  keep-xp: true
+
+# Link to the OakGlow website: donation rewards (and other commands the website's admins set up)
+# are collected from the website and run in the console. No open ports needed.
+# Check it with /sheeputil website
+website-link:
+  enabled: false
+  # https://YOUR-SITE/plugin_api.php
+  url: "https://your-site.com/plugin_api.php"
+  # Same value as 'plugin' => ['key' => '...'] in the website's oakglow_private/config.php
+  key: ""
+  # How often to ask the website for new commands
+  poll-seconds: 10
+  # Only these commands may be run from the website (first word). Empty list [] = allow everything.
+  # Keeps your server safe even if someone ever got into the website's admin page.
+  allowed-commands: [lp, say, broadcast, eco, give, title, tellraw]
+
+# Automatic chat announcements
+announcements:
+  enabled: true
+  interval-seconds: 300
+  random: false
+  messages:
+    - "{prefix}<yellow>Need help with a project? <white>Hire other players with <green><click:run_command:'/hire'><hover:show_text:'<gray>Click to open'>/hire</hover></click></green><white>!"
+    - "{prefix}<yellow>Looking for work? <white>Post a job request with <green><click:run_command:'/job'><hover:show_text:'<gray>Click to open'>/job</hover></click></green><white>!"
+    - "{prefix}<yellow>Turn your diamonds into cash at the <green><click:run_command:'/bank'><hover:show_text:'<gray>Click to open'>/bank</hover></click></green><white>. Balances earn interest!"
+    - "{prefix}<yellow>Support the server by voting with <green><click:run_command:'/vote'><hover:show_text:'<gray>Click to open'>/vote</hover></click></green><white>!"
+    - "{prefix}<yellow>Feeling lucky? Try <green><click:run_command:'/blackjack'><hover:show_text:'<gray>Click to play'>/blackjack</hover></click></green><white>!"

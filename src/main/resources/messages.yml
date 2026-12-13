@@ -1,0 +1,913 @@
+# ==========================================================
+#                   SheepUtil messages
+#  MiniMessage format: https://docs.advntr.dev/minimessage/format
+#  Legacy &a codes also work. {prefix} inserts the prefix below.
+#  Set any message to "" to disable it.
+#  Lists = multiple lines.
+#  GUI buttons: .name / .lore, and optionally .material to change the item.
+# ==========================================================
+
+prefix: "<dark_gray>[<gradient:#7CFC00:#00C8FF>Sheep</gradient><dark_gray>]</dark_gray> "
+
+general:
+  no-permission: "{prefix}<red>You don't have permission to do that."
+  players-only: "{prefix}<red>Only players can use this."
+  player-not-online: "{prefix}<red>{player} is not online."
+  player-never-joined: "{prefix}<red>{player} has never joined this server."
+  invalid-amount: "{prefix}<red>'{input}' is not a valid amount."
+  invalid-duration: "{prefix}<red>'{input}' is not a valid duration. Use e.g. <white>30m</white>, <white>12h</white>, <white>7d</white>, <white>1mo</white>."
+  database-error: "{prefix}<red>Something went wrong talking to the database. Please try again."
+  database-login-error: "<red><bold>Server database unavailable</bold><newline><newline><gray>Please try again in a minute."
+  still-loading: "{prefix}<gray>Your data is still loading, try again in a second."
+  input-hint: "<gray>Type your answer in chat, or type <red>cancel</red> to cancel."
+  input-cancelled: "{prefix}<gray>Cancelled."
+  input-expired: "{prefix}<red>That took too long - please start again."
+  link-not-configured: "{prefix}<red>/{command} isn't set up yet."
+
+# ----------------------------------------------------------------- punishments
+# Placeholders: {player} {reason} {staff} {duration} (time left) {expires} (date) {date} {id}
+punishments:
+  done: "{prefix}<green>Done: {type} for <white>{player}</white> (#{id})."
+  exempt: "{prefix}<red>{player} can't be punished."
+  no-ip: "{prefix}<red>No IP address is known for {player}."
+  not-banned: "{prefix}<red>{player} is not banned."
+  not-muted: "{prefix}<red>{player} is not muted."
+  silent-prefix: "<gray>[Silent] "
+  usage:
+    ban: "{prefix}<red>Usage: /ban <player> [reason] [-s]"
+    tempban: "{prefix}<red>Usage: /tempban <player> <duration> [reason] [-s]"
+    ipban: "{prefix}<red>Usage: /ipban <player|ip> [reason] [-s]"
+    tempipban: "{prefix}<red>Usage: /tempipban <player|ip> <duration> [reason] [-s]"
+    mute: "{prefix}<red>Usage: /mute <player> [reason] [-s]"
+    tempmute: "{prefix}<red>Usage: /tempmute <player> <duration> [reason] [-s]"
+    kick: "{prefix}<red>Usage: /kick <player> [reason] [-s]"
+    warn: "{prefix}<red>Usage: /warn <player> [reason] [-s]"
+    unban: "{prefix}<red>Usage: /unban <player>"
+    unbanip: "{prefix}<red>Usage: /unbanip <player|ip>"
+    unmute: "{prefix}<red>Usage: /unmute <player>"
+    history: "{prefix}<red>Usage: /history <player>"
+
+  # screen = what the player sees when kicked / trying to log in
+  ban:
+    screen:
+      - "<red><bold>You are permanently banned</bold>"
+      - ""
+      - "<gray>Reason: <white>{reason}"
+      - "<gray>Banned by: <white>{staff}"
+      - "<gray>Date: <white>{date}"
+      - ""
+      - "<gray>Appeal on our Discord. <dark_gray>(Ban #{id})"
+    broadcast: "{prefix}<red>{player} <gray>was banned by <white>{staff}<gray>. Reason: <white>{reason}"
+  tempban:
+    screen:
+      - "<red><bold>You are temporarily banned</bold>"
+      - ""
+      - "<gray>Reason: <white>{reason}"
+      - "<gray>Banned by: <white>{staff}"
+      - "<gray>Time left: <white>{duration}"
+      - "<gray>Expires: <white>{expires}"
+      - ""
+      - "<dark_gray>(Ban #{id})"
+    broadcast: "{prefix}<red>{player} <gray>was banned for <white>{duration}</white> by <white>{staff}<gray>. Reason: <white>{reason}"
+  ipban:
+    screen:
+      - "<red><bold>Your IP address is banned</bold>"
+      - ""
+      - "<gray>Reason: <white>{reason}"
+      - "<gray>Banned by: <white>{staff}"
+      - ""
+      - "<dark_gray>(Ban #{id})"
+    broadcast: "{prefix}<red>{player} <gray>was IP-banned by <white>{staff}<gray>. Reason: <white>{reason}"
+  tempipban:
+    screen:
+      - "<red><bold>Your IP address is temporarily banned</bold>"
+      - ""
+      - "<gray>Reason: <white>{reason}"
+      - "<gray>Time left: <white>{duration}"
+      - ""
+      - "<dark_gray>(Ban #{id})"
+    broadcast: "{prefix}<red>{player} <gray>was IP-banned for <white>{duration}</white> by <white>{staff}<gray>. Reason: <white>{reason}"
+  # notify = sent when muted, chat = shown when a muted player tries to talk
+  mute:
+    notify: "{prefix}<red>You have been muted by {staff}. Reason: <white>{reason}"
+    chat: "{prefix}<red>You are muted. <gray>Reason: <white>{reason}"
+    broadcast: "{prefix}<gold>{player} <gray>was muted by <white>{staff}<gray>. Reason: <white>{reason}"
+  tempmute:
+    notify: "{prefix}<red>You have been muted for {duration} by {staff}. Reason: <white>{reason}"
+    chat: "{prefix}<red>You are muted for another <white>{duration}</white>. <gray>Reason: <white>{reason}"
+    broadcast: "{prefix}<gold>{player} <gray>was muted for <white>{duration}</white> by <white>{staff}<gray>. Reason: <white>{reason}"
+  kick:
+    screen:
+      - "<gold><bold>You were kicked</bold>"
+      - ""
+      - "<gray>Reason: <white>{reason}"
+      - "<gray>Kicked by: <white>{staff}"
+    broadcast: "{prefix}<yellow>{player} <gray>was kicked by <white>{staff}<gray>. Reason: <white>{reason}"
+  warn:
+    notify:
+      - "<red><bold>WARNING</bold> <gray>from <white>{staff}"
+      - "<gray>Reason: <white>{reason}"
+    broadcast: "{prefix}<yellow>{player} <gray>was warned by <white>{staff}<gray>. Reason: <white>{reason}"
+  unban:
+    broadcast: "{prefix}<green>{player} <gray>was unbanned by <white>{staff}<gray>."
+  unbanip:
+    broadcast: "{prefix}<green>IP ban on {player} <gray>was lifted by <white>{staff}<gray>."
+  unmute:
+    notify: "{prefix}<green>You have been unmuted by {staff}."
+    broadcast: "{prefix}<green>{player} <gray>was unmuted by <white>{staff}<gray>."
+  history:
+    header: "<gold><bold>Punishment history of {player}</bold> <gray>({count} shown)"
+    empty: "<gray>  No punishments - squeaky clean!"
+    entry-active: "<red>● <white>#{id} <red>{type} <gray>{date} by {staff}: <white>{reason} <gray>(<red>active</red>, ends: {expires})"
+    entry-inactive: "<gray>○ #{id} {type} {date} by {staff}: <white>{reason} <dark_gray>(inactive)"
+
+# ----------------------------------------------------------------- vote
+vote:
+  header:
+    - "<dark_gray><st>                                        </st>"
+    - "<gradient:#7CFC00:#00C8FF><bold>Vote for the server!</bold></gradient> <gray>Click a link below:"
+  entry: "<gray>{number}. <click:open_url:'{url}'><hover:show_text:'<gray>Open {url}'><green><u>{name}</u></green></hover></click>"
+  none: "<gray>No vote sites are set up yet."
+  footer: "<dark_gray><st>                                        </st>"
+
+# ----------------------------------------------------------------- teleport / homes / tpa
+teleport:
+  warmup: "{prefix}<gray>Teleporting in <white>{seconds}s</white>... don't move!"
+  cancelled: "{prefix}<red>Teleport cancelled because you moved."
+  failed: "{prefix}<red>Teleport failed."
+
+homes:
+  set: "{prefix}<green>Home <white>{home}</white> set! <gray>({count}/{limit})"
+  limit: "{prefix}<red>You can only have {limit} homes. Delete one with /delhome <name>."
+  invalid-name: "{prefix}<red>Home names can only use letters, numbers, _ and - (max 16)."
+  none: "{prefix}<gray>You have no homes. Set one with <white>/sethome [name]</white>."
+  not-found: "{prefix}<red>You don't have a home called {home}."
+  world-missing: "{prefix}<red>The world for home {home} no longer exists."
+  teleported: "{prefix}<green>Welcome home! <gray>({home})"
+  deleted: "{prefix}<green>Deleted home {home}."
+  usage-delhome: "{prefix}<red>Usage: /delhome <name>"
+  list-header: "{prefix}<gold>Your homes ({count}/{limit}): "
+  list-entry: "<click:run_command:'/home {home}'><hover:show_text:'<gray>Click to teleport<newline><dark_gray>{world}'><green>{home}</green></hover></click>"
+  list-separator: "<gray>, "
+
+warps:
+  set: "{prefix}<green>Warp <white>{warp}</white> created here."
+  moved: "{prefix}<green>Warp <white>{warp}</white> moved to where you are."
+  spawn-set: "{prefix}<gray>This is the spawn warp, so <white>/spawn</white> now goes here."
+  deleted: "{prefix}<green>Deleted warp {warp}."
+  not-found: "{prefix}<red>There is no warp called {warp}. <gray>See <white>/warps</white>."
+  world-missing: "{prefix}<red>The world for warp {warp} no longer exists."
+  invalid-name: "{prefix}<red>Warp names can only use letters, numbers, _ and - (max 32)."
+  usage-set: "{prefix}<red>Usage: /setwarp <name>"
+  usage-delete: "{prefix}<red>Usage: /delwarp <name>"
+  teleported: "{prefix}<green>Warped to <white>{warp}</white>."
+  spawn: "{prefix}<green>Welcome to spawn!"
+  none: "{prefix}<gray>There are no warps yet."
+  list-header: "{prefix}<gold>Warps ({count}): "
+  list-entry: "<click:run_command:'/warp {warp}'><hover:show_text:'<gray>Click to teleport<newline><dark_gray>{world}'><aqua>{warp}</aqua></hover></click>"
+  list-separator: "<gray>, "
+
+enderchest:
+  no-permission-others: "{prefix}<red>You can only open your own ender chest."
+  offline: "{prefix}<red>{player} is not online."
+  opened-other: "{prefix}<gray>Opened <white>{player}</white>'s ender chest."
+  opened-other-view: "{prefix}<gray>Viewing <white>{player}</white>'s ender chest <dark_gray>(view only)"
+
+portals:
+  wand:
+    name: "<light_purple><bold>Portal Wand"
+    lore:
+      - "<gray>Left-click a block: <white>corner 1"
+      - "<gray>Right-click a block: <white>corner 2"
+      - "<gray>Then: <white>/portalwand set <nether|end> <command>"
+  wand-given: "{prefix}<green>Here's the portal wand. <gray>Left-click one corner, right-click the other, then <white>/portalwand set nether rtp</white>."
+  pos1: "{prefix}<light_purple>Corner 1</light_purple> <gray>set to <white>{x}, {y}, {z}</white> <dark_gray>({size})"
+  pos2: "{prefix}<light_purple>Corner 2</light_purple> <gray>set to <white>{x}, {y}, {z}</white> <dark_gray>({size})"
+  usage: "{prefix}<red>Usage: /portalwand set <nether|end> <command> <gray>| /portalwand list | /portalwand delete [name]"
+  no-selection: "{prefix}<red>Select both corners with the wand first (<white>/portalwand</white>)."
+  too-big: "{prefix}<red>That area is {size} blocks; the limit is {max} (portals.max-blocks)."
+  overlap: "{prefix}<red>That area overlaps portal {portal}."
+  nothing-to-fill: "{prefix}<red>There are no empty blocks between the corners. Select the inside of the frame."
+  created: "{prefix}<green>Created {type} portal <white>{portal}</white> ({blocks} blocks). <gray>Walking in runs: <white>/{command}"
+  deleted: "{prefix}<green>Deleted portal {portal}."
+  not-found: "{prefix}<red>No portal found. <gray>Stand in it, or use <white>/portalwand delete <name></white> (see /portalwand list)."
+  none: "{prefix}<gray>There are no portals yet."
+  list-header: "{prefix}<gold>Portals ({count}):"
+  list-entry: "<gray> - <white>{portal}</white> <dark_gray>[{type}]</dark_gray> {world} {x}, {y}, {z} <gray>→ <white>/{command}</white> <click:run_command:'/portalwand delete {portal}'><hover:show_text:'<red>Delete this portal'><red>[x]</red></hover></click>"
+  break-hint: "{prefix}<gray>That's part of portal <white>{portal}</white>. Remove it with <white>/portalwand delete {portal}</white>."
+
+back:
+  none: "{prefix}<red>There is nowhere to go back to yet."
+  teleported: "{prefix}<green>Back to your previous location. <gray>(/back again to return)"
+  death: "{prefix}<green>Back to where you died."
+
+tpa:
+  usage: "{prefix}<red>Usage: /tpa <player>"
+  usage-here: "{prefix}<red>Usage: /tpahere <player>"
+  self: "{prefix}<red>You can't teleport to yourself."
+  cooldown: "{prefix}<red>Wait {seconds}s before sending another request."
+  sent: "{prefix}<gray>Request sent to <white>{player}</white>. It expires in {seconds}s. <click:run_command:'/tpacancel'><red>[Cancel]</red></click>"
+  received:
+    - "{prefix}<white>{player} <gray>wants to teleport <white>to you</white>."
+    - "  <click:run_command:'/tpaccept {player}'><hover:show_text:'<green>Accept'><green><bold>[ACCEPT]</bold></green></hover></click>  <click:run_command:'/tpdeny {player}'><hover:show_text:'<red>Deny'><red><bold>[DENY]</bold></red></hover></click> <gray>(expires in {seconds}s)"
+  received-here:
+    - "{prefix}<white>{player} <gray>wants <white>you</white> to teleport to them."
+    - "  <click:run_command:'/tpaccept {player}'><hover:show_text:'<green>Accept'><green><bold>[ACCEPT]</bold></green></hover></click>  <click:run_command:'/tpdeny {player}'><hover:show_text:'<red>Deny'><red><bold>[DENY]</bold></red></hover></click> <gray>(expires in {seconds}s)"
+  no-request: "{prefix}<red>You have no pending teleport requests."
+  accepted: "{prefix}<green>Accepted {player}'s request."
+  accepted-other: "{prefix}<green>{player} accepted your teleport request."
+  denied: "{prefix}<gray>Denied {player}'s request."
+  denied-other: "{prefix}<red>{player} denied your teleport request."
+  cancelled: "{prefix}<gray>Your teleport requests were cancelled."
+  no-outgoing: "{prefix}<red>You have no outgoing requests."
+  expired: "{prefix}<gray>Your teleport request to {player} expired."
+  teleported: "{prefix}<green>Teleported to {player}."
+
+# ----------------------------------------------------------------- vanish
+vanish:
+  enabled: "{prefix}<aqua>You are now vanished."
+  disabled: "{prefix}<aqua>You are now visible."
+  other-enabled: "{prefix}<aqua>{player} is now vanished."
+  other-disabled: "{prefix}<aqua>{player} is now visible."
+  staff-enabled: "<dark_gray>[Staff] <gray>{player} vanished."
+  staff-disabled: "<dark_gray>[Staff] <gray>{player} unvanished."
+  still-vanished: "{prefix}<aqua>You joined vanished."
+  silent-join: "<dark_gray>[Staff] <gray>{player} joined silently (vanished)."
+  action-bar: "<aqua>You are vanished"
+
+# ----------------------------------------------------------------- playtime
+playtime:
+  usage: "{prefix}<red>Usage: /playtime <player>"
+  self: "{prefix}<gray>Your playtime: <aqua>{playtime}</aqua> <dark_gray>|</dark_gray> <gray>This session: <aqua>{session}"
+  other-online: "{prefix}<white>{player}<gray>'s playtime: <aqua>{playtime}</aqua> <dark_gray>|</dark_gray> <gray>Session: <aqua>{session}"
+  other-offline: "{prefix}<white>{player}<gray>'s playtime: <aqua>{playtime}</aqua> <dark_gray>|</dark_gray> <gray>Last seen: <white>{last_seen}"
+  top-header: "<gold><bold>Top playtime</bold> <gray>(page {page})"
+  top-entry: "<gold>#{rank} <white>{player} <dark_gray>» <aqua>{playtime}"
+  top-empty: "<gray>Nothing on this page."
+
+# ----------------------------------------------------------------- events
+events:
+  help: "{prefix}<gray>/event info <dark_gray>|</dark_gray> /event top <dark_gray>|</dark_gray> /event toggle"
+  help-admin:
+    - "<gold><bold>Event commands</bold>"
+    - "<white>/event info <gray>- current event"
+    - "<white>/event top <gray>- leaderboard"
+    - "<white>/event toggle <gray>- show/hide the scoreboard"
+    - "<white>/event preset <name> <gray>- start a preset from config.yml"
+    - "<white>/event start <type> <targets|ANY> <duration> <name> <gray>- custom event"
+    - "<gray>   types: MINE, PLACE, KILL, FISH, PLAYERKILL. e.g. <white>/event start KILL ANIMALS 1h Animal Hunt"
+    - "<white>/event stop <gray>- end now & give rewards"
+    - "<white>/event cancel <gray>- end without rewards"
+  usage-start: "{prefix}<red>Usage: /event start <type> <targets|ANY> <duration> <name...>"
+  usage-preset: "{prefix}<red>Usage: /event preset <name>. Presets: <white>{presets}"
+  unknown-preset: "{prefix}<red>Unknown preset. Presets: <white>{presets}"
+  invalid-type: "{prefix}<red>Unknown type. Types: <white>{types}"
+  already-running: "{prefix}<red>An event is already running. Stop it first with /event stop."
+  none-running: "{prefix}<gray>No event is running right now."
+  none-running-admin: "{prefix}<gray>No event is running. Start one with <white>/event preset <name></white> or <white>/event start</white>."
+  started:
+    - ""
+    - "<gold><bold>EVENT STARTED:</bold> <yellow>{event}"
+    - "<gray>Type: <white>{type}</white> <dark_gray>|</dark_gray> <gray>Counts: <white>{targets}</white> <dark_gray>|</dark_gray> <gray>Duration: <white>{duration}"
+    - "<gray>Check the scoreboard or <white><click:run_command:'/event top'>/event top</click></white>. Good luck!"
+    - ""
+  ended: "<gold><bold>EVENT OVER:</bold> <yellow>{event}"
+  cancelled: "{prefix}<red>The event {event} was cancelled."
+  no-winners: "<gray>Nobody scored any points."
+  winner: "<gold>#{rank} <white>{player} <gray>with <green>{score}"
+  winner-money: "<gold>#{rank} <white>{player} <gray>with <green>{score} <gray>- won <gold>{reward}"
+  info: "{prefix}<yellow>{event} <gray>({type}: {targets}) - <white>{time_left}</white> left, {participants} players."
+  your-score: "{prefix}<gray>Your score: <green>{score}</green> (rank #{rank})"
+  top-header: "<gold><bold>{event}</bold> <gray>- {time_left} left"
+  top-entry: "<gold>#{rank} <white>{player} <dark_gray>» <green>{score}"
+  top-empty: "<gray>No scores yet."
+  board-hidden: "{prefix}<gray>Scoreboard hidden. <white>/event toggle</white> to show it again."
+  board-shown: "{prefix}<gray>Scoreboard shown."
+
+# ----------------------------------------------------------------- invsee
+invsee:
+  usage: "{prefix}<red>Usage: /invsee <player>"
+  self: "{prefix}<red>That's your own inventory!"
+  busy: "{prefix}<red>{staff} is already editing {player}'s inventory."
+  loading: "{prefix}<gray>Loading {player}'s offline inventory..."
+  no-data: "{prefix}<red>{player} has no saved inventory."
+  read-failed: "{prefix}<red>Couldn't read {player}'s data file. Nothing was changed."
+  read-only: "{prefix}<yellow>Read-only: {reason}"
+  saved: "{prefix}<green>Saved {player}'s offline inventory. <gray>(A backup of the old file is in plugins/SheepUtil/invsee-backups)"
+  saved-live: "{prefix}<green>{player} logged in - your changes were applied to their live inventory."
+  save-failed: "{prefix}<red>Saving {player}'s inventory FAILED. Their file was not changed; your edits were saved to invsee-backups/{file}."
+  target-left: "{prefix}<gray>{player} logged out - all changes were saved."
+  target-joined: "{prefix}<gray>{player} logged in - your edits were applied to their live inventory."
+  login-blocked: "<yellow>Staff are updating your inventory.<newline><gray>Please rejoin in a few seconds."
+  title-edit: "<dark_gray>Editing {player}"
+  title-offline: "<dark_gray>Editing {player} <red>(offline)"
+  title-view: "<dark_gray>Viewing {player}"
+  unreadable:
+    name: "<red>Unreadable item"
+    lore:
+      - "<gray>This item couldn't be loaded."
+      - "<gray>It is kept exactly as it was."
+  armor-label:
+    name: "<yellow>← Armour & offhand"
+    lore:
+      - "<gray>Helmet, Chest, Legs, Boots, Offhand"
+  info-online:
+    name: "<green>{player} is online"
+    lore:
+      - "<gray>Changes apply instantly."
+      - "<gray>Top 3 rows: inventory"
+      - "<gray>4th row: hotbar"
+  info-offline:
+    name: "<red>{player} is offline"
+    lore:
+      - "<gray>Changes are saved when you close"
+      - "<gray>this window. A backup is made first."
+      - "<gray>They can't log in while you edit."
+
+# ----------------------------------------------------------------- rtp
+rtp:
+  no-world: "{prefix}<red>Random teleport isn't available (no overworld configured)."
+  already-searching: "{prefix}<gray>Still looking for a spot..."
+  cooldown: "{prefix}<red>You can use /rtp again in {time}."
+  searching: "{prefix}<gray>Finding a safe spot..."
+  failed: "{prefix}<red>Couldn't find a safe spot. Try again!"
+  teleported: "{prefix}<green>Whoosh! <gray>You landed at <white>{x}, {y}, {z}</white>."
+
+# ----------------------------------------------------------------- economy
+economy:
+  usage-balance: "{prefix}<red>Usage: /balance <player>"
+  usage-pay: "{prefix}<red>Usage: /pay <player> <amount>"
+  usage-eco: "{prefix}<red>Usage: /eco <give|take|set|reset> <player> [amount]"
+  balance: "{prefix}<gray>Balance: <gold>{balance}"
+  balance-other: "{prefix}<white>{player}<gray>'s balance: <gold>{balance}"
+  insufficient: "{prefix}<red>You don't have enough money. You need <gold>{amount}</gold>."
+  pay-self: "{prefix}<red>You can't pay yourself."
+  pay-minimum: "{prefix}<red>The minimum payment is {amount}."
+  paid: "{prefix}<green>You paid <white>{player}</white> <gold>{amount}</gold>."
+  received: "{prefix}<green>You received <gold>{amount}</gold> from <white>{player}</white>."
+  baltop-header: "<gold><bold>Richest players</bold> <gray>(page {page})"
+  baltop-entry: "<gold>#{rank} <white>{player} <dark_gray>» <gold>{balance}"
+  baltop-empty: "<gray>Nothing on this page."
+  eco-done: "{prefix}<green>{player}'s balance is now <gold>{balance}</gold>."
+  eco-take-failed: "{prefix}<red>{player} doesn't have that much."
+  interest: "{prefix}<green>+{amount} interest <gray>({rate}% a year). Balance: <gold>{balance}"
+
+# ----------------------------------------------------------------- bank
+bank:
+  deposited: "{prefix}<green>Deposited <aqua>{diamonds} diamonds</aqua> for <gold>{amount}</gold>. <gray>Balance: <gold>{balance}"
+  deposit-failed: "{prefix}<red>The deposit failed - your diamonds were returned."
+  nothing-deposited: "{prefix}<gray>No diamonds were found - your items were returned."
+  withdrew: "{prefix}<green>Bought <aqua>{diamonds} diamonds</aqua> for <gold>{amount}</gold>. <gray>Balance: <gold>{balance}"
+  insufficient: "{prefix}<red>You need <gold>{amount}</gold> for that."
+  inventory-full: "{prefix}<yellow>Your inventory was full, some diamonds were dropped at your feet."
+  prompt-amount: "{prefix}<aqua>How many diamonds do you want to buy? <gray>(you can afford {max})"
+
+# ----------------------------------------------------------------- jobs / hire
+jobs:
+  help:
+    - "<gold><bold>Jobs</bold>"
+    - "<white>/job <gray>- open the job menu"
+    - "<white>/job post <wage> <type of work> <gray>- say you're looking for work"
+    - "<white>/job remove <gray>- stop looking for work"
+    - "<white>/job offers <gray>- offers people made you"
+    - "<white>/job active <gray>- jobs you're working on"
+    - "<white>/hire <gray>- hire someone"
+  usage-post: "{prefix}<red>Usage: /job post <wage> <type of work>  <gray>e.g. /job post 5000 Building"
+  prompt-work-type: "{prefix}<aqua>What kind of work do you do? <gray>(e.g. Building, Mining, Farming, Redstone)"
+  prompt-wage: "{prefix}<aqua>What wage would you be happy with for a job doing <white>{type}</white>? <gray>(e.g. 5000 or 5k)"
+  work-type-length: "{prefix}<red>Please keep the type of work between 2 and {max} characters."
+  wage-range: "{prefix}<red>The amount must be between {min} and {max}."
+  posted: "{prefix}<green>You're now listed as looking for work (<white>{type}</white>, <gold>{wage}</gold>). People can hire you with /hire!"
+  updated: "{prefix}<green>Your job request was updated (<white>{type}</white>, <gold>{wage}</gold>)."
+  announce: "{prefix}<yellow>{player} <white>is looking for work as <aqua>{type}</aqua> for <gold>{wage}</gold>! <click:run_command:'/hire {player}'><hover:show_text:'<gray>Click to hire {player}'><green><bold>[Hire them]</bold></green></hover></click> <gray>or use /hire"
+  removed: "{prefix}<gray>Your job request was removed."
+  no-listing: "{prefix}<gray>You don't have a job request."
+  not-looking: "{prefix}<red>{player} isn't looking for work right now."
+  cannot-hire-self: "{prefix}<red>You can't hire yourself!"
+  listing-gone: "{prefix}<red>{player} is no longer looking for work."
+  prompt-description: "{prefix}<aqua>What do you want <white>{player}</white> to do? <gray>(they do: {type}). Describe the job in one message."
+  prompt-amount: "{prefix}<aqua>How much will you pay {player}? <gray>Their asking wage is <gold>{wage}</gold> - type <white>wage</white> to use it, or type an amount."
+  description-length: "{prefix}<red>Please describe the job in 3-{max} characters."
+  hire-cancelled: "{prefix}<gray>Hiring cancelled - you weren't charged."
+  offer-sent: "{prefix}<green>Offer sent to <white>{player}</white>! <gold>{amount}</gold> is held safely until you mark the job done. <gray>Manage it in <click:run_command:'/hire hires'><white><u>/hire → My Hires</u></white></click>."
+  offer-received:
+    - ""
+    - "{prefix}<yellow><bold>{player} made you an offer on your job request!</bold>"
+    - "<gray>  Job: <white>{description}"
+    - "<gray>  Pay: <gold>{amount}</gold> <gray>(already held in escrow)"
+    - "  <click:run_command:'/job offers'><hover:show_text:'<gray>Click to view'><green><bold>[Click here to view it]</bold></green></hover></click>"
+    - ""
+  accepted: "{prefix}<green>You accepted {player}'s job! Do the work, then ask them to mark it done to get paid <gold>{amount}</gold>."
+  declined: "{prefix}<gray>You declined {player}'s offer. They were refunded."
+  cancelled: "{prefix}<gray>Offer to {player} cancelled. <gold>{amount}</gold> was refunded."
+  completed: "{prefix}<green>Job marked done - <gold>{amount}</gold> was paid to {player}. Thanks!"
+  abandoned: "{prefix}<gray>You left the job. {player} was refunded."
+  action-failed: "{prefix}<red>That job has already changed - please reopen the menu."
+  notify-accepted: "{prefix}<green>{worker} accepted your job! <gray>When it's done, open <click:run_command:'/hire hires'><white><u>/hire → My Hires</u></white></click> and mark it done to release <gold>{amount}</gold>."
+  notify-declined: "{prefix}<red>{worker} declined your job offer. <gold>{amount}</gold> was refunded to you."
+  notify-cancelled: "{prefix}<gray>{employer} cancelled their job offer to you."
+  notify-paid: "{prefix}<green><bold>Payday!</bold> {employer} marked your job as done - you received <gold>{amount}</gold>."
+  notify-abandoned: "{prefix}<red>{worker} left your job. <gold>{amount}</gold> was refunded to you."
+  notify-expired: "{prefix}<gray>Your offer to {worker} expired - <gold>{amount}</gold> was refunded."
+  notify-refunded: "{prefix}<gray>Staff refunded job #{id}: <gold>{amount}</gold> returned to you."
+  join-pending-offers: "{prefix}<yellow>You have {count} job offer(s) waiting! <click:run_command:'/job offers'><green><bold>[View]</bold></green></click>"
+  join-active-hires: "{prefix}<yellow>You have {count} hire(s) in progress. <click:run_command:'/hire hires'><green><bold>[Manage]</bold></green></click>"
+
+# ----------------------------------------------------------------- blackjack
+blackjack:
+  bet-range: "{prefix}<red>Bets must be between {min} and {max}."
+  cant-double: "{prefix}<red>You need another {amount} to double down."
+  auto-stand: "{prefix}<gray>You left the table, so you automatically stood."
+  result-blackjack: "{prefix}<gold><bold>BLACKJACK!</bold> <green>You won <gold>{profit}</gold>! <gray>({player_total} vs {dealer_total})"
+  result-win: "{prefix}<green><bold>You win!</bold> +<gold>{profit}</gold> <gray>({player_total} vs {dealer_total})"
+  result-push: "{prefix}<yellow><bold>Push.</bold> <gray>Your {bet} bet was returned. ({player_total} vs {dealer_total})"
+  result-lose: "{prefix}<red><bold>Dealer wins.</bold> <gray>You lost {bet}. ({player_total} vs {dealer_total})"
+  result-bust: "{prefix}<red><bold>Bust!</bold> <gray>You went over 21 and lost {bet}."
+
+# ----------------------------------------------------------------- admin
+admin:
+  reloaded: "{prefix}<green>SheepUtil reloaded. <gray>(Database settings need a restart)"
+  usage-job: "{prefix}<red>Usage: /sheeputil job <release|refund> <id>"
+  job-not-found: "{prefix}<red>No pending/accepted job with id {id}."
+  job-done: "{prefix}<green>Job #{id} is now {status} ({amount}, {employer} → {worker})."
+  interest-paid: "{prefix}<green>Interest paid. Rate per payout: {rate}"
+  website-checking: "{prefix}<gray>Checking the website now - watch the console for the result."
+  help:
+    - "<gold><bold>SheepUtil</bold> <gray>v{version}"
+    - "<white>/sheeputil reload <gray>- reload config & messages"
+    - "<white>/sheeputil job release <id> <gray>- pay a worker for a disputed job"
+    - "<white>/sheeputil job refund <id> <gray>- refund the employer"
+    - "<white>/sheeputil interest <gray>- pay interest now"
+    - "<white>/sheeputil website <gray>- website link status (donation rewards)"
+
+# ================================================================= Nicknames
+nick:
+  usage: "{prefix}<red>Usage: /nick <name> <gray>or</gray> /nick off<newline><gray>Colours: <white>&&a</white> <white>&&c</white> ... formats: <white>&&l</white> <white>&&o</white> <white>&&n</white> <white>&&m</white>, hex: <white>&&#FF8800</white>. Example: <white>/nick &&6&&lSheep&&#55CCFFy"
+  usage-others: "{prefix}<red>Usage: /nick <name|off> <gray>or</gray> /nick <player> <name|off>"
+  usage-reset: "{prefix}<red>Usage: /resetnick <player>"
+  usage-realname: "{prefix}<red>Usage: /realname <nickname>"
+  prompt: "{prefix}<aqua>Type your new nickname. <gray>Colours like <white>&&a</white>, formats like <white>&&l</white> and hex like <white>&&#FF8800</white> work."
+  set: "{prefix}<green>Your nickname is now <reset>{nick}<green>."
+  set-other: "{prefix}<green>{player}'s nickname is now <reset>{nick}<green>."
+  changed-by-staff: "{prefix}<gray>Staff changed your nickname to <reset>{nick}<gray>."
+  reset: "{prefix}<green>Your nickname was removed."
+  reset-other: "{prefix}<green>Removed {player}'s nickname."
+  reset-by-staff: "{prefix}<gray>Staff removed your nickname."
+  no-nick: "{prefix}<gray>You don't have a nickname."
+  no-nick-other: "{prefix}<gray>{player} doesn't have a nickname."
+  no-magic: "{prefix}<red>Obfuscated text (&&k) isn't allowed in nicknames."
+  hex-not-allowed: "{prefix}<red>Hex colours aren't allowed in nicknames."
+  colors-not-allowed: "{prefix}<red>Colour codes aren't allowed in nicknames."
+  formats-not-allowed: "{prefix}<red>Bold, italic etc. aren't allowed in nicknames."
+  too-long: "{prefix}<red>Nicknames must be {min}-{max} characters long (colour codes don't count)."
+  invalid-chars: "{prefix}<red>Nicknames can only use letters, numbers and _ (plus colour codes)."
+  taken: "{prefix}<red>That name belongs to another player."
+  realname-header: "{prefix}<gray>Players whose nickname matches <white>{nick}</white>:"
+  realname-entry: " <reset>{nick} <dark_gray>»</dark_gray> <white>{player}"
+  realname-entry-online: " <reset>{nick} <dark_gray>»</dark_gray> <white>{player} <green>(online)"
+  realname-none: "{prefix}<gray>Nobody has a nickname like <white>{nick}</white>."
+
+# ================================================================= PvP / keep inventory
+pvp:
+  enabled: "{prefix}<red><bold>PvP on.</bold> <gray>Players who also have PvP on can attack you. <white>/pvp</white> to turn it off."
+  disabled: "{prefix}<green><bold>PvP off.</bold> <gray>Nobody can attack you. <white>/pvp</white> to turn it on."
+  status-on: "{prefix}<gray>Your PvP is <red>on</red>. <white>/pvp off</white> to turn it off."
+  status-off: "{prefix}<gray>Your PvP is <green>off</green>. <white>/pvp on</white> to turn it on."
+  already-on: "{prefix}<gray>Your PvP is already on."
+  already-off: "{prefix}<gray>Your PvP is already off."
+  in-combat: "{prefix}<red>You were just in a fight - wait {seconds}s before turning PvP off."
+  blocked-self: "<red>You have PvP off. <gray>Use /pvp to turn it on."
+  blocked-target: "<red>{player} has PvP off."
+
+keepinv:
+  enabled: "{prefix}<green><bold>Keep inventory on.</bold> <gray>You keep your items when you die."
+  disabled: "{prefix}<red><bold>Keep inventory off.</bold> <gray>You will drop your items when you die!"
+  status-on: "{prefix}<gray>Keep inventory is <green>on</green>. <white>/keepinv off</white> to turn it off."
+  status-off: "{prefix}<gray>Keep inventory is <red>off</red>. <white>/keepinv on</white> to turn it on."
+  already-on: "{prefix}<gray>Keep inventory is already on."
+  already-off: "{prefix}<gray>Keep inventory is already off."
+  in-combat: "{prefix}<red>You were just in a fight - wait {seconds}s before turning keep inventory on."
+
+# ================================================================= GUIs
+gui:
+  common:
+    back:
+      name: "<gray>← Back"
+    next:
+      name: "<green>Next page →"
+    previous:
+      name: "<green>← Previous page"
+  confirm:
+    cancel:
+      name: "<red><bold>Cancel"
+      lore:
+        - "<gray>Go back without doing anything"
+
+  # ---- bank
+  bank:
+    title: "<dark_gray>Diamond Bank"
+    deposit:
+      name: "<aqua><bold>Deposit Diamonds"
+      lore:
+        - "<gray>Put your diamonds in and get"
+        - "<gold>{price} <gray>for each one."
+        - ""
+        - "<yellow>Click to open"
+    withdraw:
+      name: "<green><bold>Withdraw Diamonds"
+      lore:
+        - "<gray>Buy diamonds back for"
+        - "<gold>{price} <gray>each."
+        - ""
+        - "<yellow>Click to open"
+    info:
+      name: "<gold>Your balance: {balance}"
+      lore:
+        - "<gray>Your money earns <green>{rate}%</green> interest a year."
+        - "<gray>/pay, /baltop, /balance"
+  deposit:
+    title: "<dark_gray>Put diamonds in, then click Deposit"
+    back:
+      name: "<gray>← Back"
+      lore:
+        - "<gray>Items in here are given back"
+    confirm:
+      name: "<green><bold>DEPOSIT"
+      lore:
+        - "<gray>Sell every diamond in this menu"
+        - "<gray>for <gold>{price}</gold> each."
+        - "<gray>Other items are given back."
+        - "<dark_gray>(Closing the menu also deposits)"
+    total:
+      name: "<gold>Total: {value}"
+      lore:
+        - "<aqua>{diamonds} diamonds"
+  withdraw:
+    title: "<dark_gray>Buy diamonds"
+    amount:
+      name: "<aqua><bold>{diamonds} diamonds"
+      lore:
+        - "<gray>Cost: <gold>{cost}"
+        - ""
+        - "<yellow>Click to buy"
+    custom:
+      name: "<yellow><bold>Custom amount"
+      lore:
+        - "<gray>Type how many you want in chat."
+        - "<gray>You can afford <aqua>{max}</aqua>."
+    back:
+      name: "<gray>← Back"
+    balance:
+      name: "<gold>Balance: {balance}"
+      lore:
+        - "<gray>Price per diamond: <gold>{price}"
+
+  # ---- hire / jobs
+  hire:
+    title: "<dark_gray>Hire a player <gray>({page}/{pages})"
+    online: "Online"
+    offline: "Offline"
+    worker:
+      name: "<yellow><bold>{player}"
+      lore:
+        - "<gray>Work: <aqua>{type}"
+        - "<gray>Wage: <gold>{wage}"
+        - "<gray>Status: <white>{status}"
+        - "<gray>Posted {posted} ago"
+        - ""
+        - "<green>▶ Click to hire {player}"
+    worker-self:
+      name: "<yellow><bold>{player} <gray>(you)"
+      lore:
+        - "<gray>Work: <aqua>{type}"
+        - "<gray>Wage: <gold>{wage}"
+        - ""
+        - "<gray>This is your own request."
+    empty:
+      name: "<red>Nobody is looking for work"
+      lore:
+        - "<gray>Check back later, or post your"
+        - "<gray>own request with <white>/job"
+    my-hires:
+      name: "<gold><bold>My Hires"
+      lore:
+        - "<gray>People you've hired."
+        - "<gray>Mark jobs done to pay them."
+    help:
+      name: "<aqua><bold>How hiring works"
+      lore:
+        - "<white>1. <gray>Click someone's head"
+        - "<white>2. <gray>Type what you want done"
+        - "<white>3. <gray>Choose how much to pay"
+        - "<white>4. <gray>The money is held safely (escrow)"
+        - "<white>5. <gray>They accept or decline"
+        - "<white>6. <gray>When the work is done, open"
+        - "   <gold>My Hires</gold> <gray>and mark it done"
+        - "<gray>Declined/cancelled offers are refunded."
+    post-own:
+      name: "<green><bold>Looking for work?"
+      lore:
+        - "<gray>Post your own request with /job"
+  hire-confirm:
+    title: "<dark_gray>Hire {player}?"
+    info:
+      name: "<yellow><bold>Hiring {player}"
+      lore:
+        - "<gray>Their work: <aqua>{type}"
+        - "<gray>Job: <white>{description}"
+        - "<gray>Pay: <gold>{amount}"
+        - ""
+        - "<gray>Your balance: <gold>{balance}"
+    pay:
+      name: "<green><bold>Pay {amount} & send offer"
+      lore:
+        - "<gray>{amount} is taken now and held"
+        - "<gray>safely until you mark the job done."
+        - "<gray>If {player} declines, you get it back."
+  my-hires:
+    title: "<dark_gray>My Hires"
+    empty:
+      name: "<gray>You haven't hired anyone"
+      lore:
+        - "<gray>Use /hire to find workers"
+    pending:
+      name: "<yellow>{player} <gray>- waiting for reply"
+      lore:
+        - "<gray>Job: <white>{description}"
+        - "<gray>Pay: <gold>{amount} <gray>(in escrow)"
+        - "<gray>Sent {age} ago <dark_gray>#{id}"
+        - ""
+        - "<red>Click to cancel & get a refund"
+    accepted:
+      name: "<green>{player} <gray>- working on it"
+      lore:
+        - "<gray>Job: <white>{description}"
+        - "<gray>Pay: <gold>{amount} <gray>(in escrow)"
+        - "<gray>Accepted <dark_gray>#{id}"
+        - ""
+        - "<green>Click when the work is done"
+        - "<green>to release the payment"
+    cancel-title: "<dark_gray>Cancel this offer?"
+    cancel-yes:
+      name: "<red><bold>Cancel offer"
+      lore:
+        - "<gray>You get <gold>{amount}</gold> back."
+    complete-title: "<dark_gray>Is the work done?"
+    complete-yes:
+      name: "<green><bold>Yes - pay {amount}"
+      lore:
+        - "<gray>{player} receives <gold>{amount}</gold>."
+        - "<red>This can't be undone."
+    help:
+      name: "<aqua>Your hires"
+      lore:
+        - "<yellow>Waiting <gray>= they haven't answered yet"
+        - "<green>Working <gray>= they accepted"
+        - "<gray>Only mark a job done once you're happy!"
+  job:
+    title: "<dark_gray>Jobs"
+    create:
+      name: "<green><bold>I'm looking for work"
+      lore:
+        - "<gray>Tell everyone you're available,"
+        - "<gray>what work you do and your wage."
+        - ""
+        - "<yellow>Click to create"
+    current:
+      name: "<green><bold>Your job request"
+      lore:
+        - "<gray>Work: <aqua>{type}"
+        - "<gray>Wage: <gold>{wage}"
+        - ""
+        - "<yellow>Left-click to edit"
+        - "<red>Right-click to remove"
+    offers:
+      name: "<gold><bold>Offers for you"
+      lore:
+        - "<gray>People who want to hire you."
+        - "<yellow>Click to view"
+    active:
+      name: "<aqua><bold>Jobs you're doing"
+      lore:
+        - "<gray>Offers you accepted."
+        - "<yellow>Click to view"
+    help:
+      name: "<aqua><bold>How it works"
+      lore:
+        - "<white>1. <gray>Post a request (work type + wage)"
+        - "<white>2. <gray>Players offer you jobs with /hire"
+        - "<white>3. <gray>Their money is held safely"
+        - "<white>4. <gray>Accept, do the work"
+        - "<white>5. <gray>They mark it done → you get paid!"
+    browse:
+      name: "<gray>Browse workers (/hire)"
+  offers:
+    title: "<dark_gray>Job offers for you"
+    empty:
+      name: "<gray>No offers yet"
+      lore:
+        - "<gray>You'll get a chat message"
+        - "<gray>when someone makes one."
+    offer:
+      name: "<yellow><bold>Offer from {player}"
+      lore:
+        - "<gray>Job: <white>{description}"
+        - "<gray>Pay: <gold>{amount}"
+        - "<gray>Sent {age} ago <dark_gray>#{id}"
+        - "<dark_gray>The money is already held safely."
+        - ""
+        - "<green>Left-click to ACCEPT"
+        - "<red>Right-click to DECLINE"
+    help:
+      name: "<aqua>Offers"
+      lore:
+        - "<gray>Accepting doesn't pay you yet -"
+        - "<gray>you're paid when the employer"
+        - "<gray>marks the job as done."
+  active:
+    title: "<dark_gray>Jobs you're doing"
+    empty:
+      name: "<gray>No active jobs"
+    job:
+      name: "<aqua><bold>Job for {player}"
+      lore:
+        - "<gray>Job: <white>{description}"
+        - "<gray>Pay: <gold>{amount} <gray>(held in escrow)"
+        - "<dark_gray>#{id}"
+        - ""
+        - "<gray>Finish the work, then ask {player}"
+        - "<gray>to mark it done in /hire."
+        - "<red>Shift + right-click to quit this job"
+    help:
+      name: "<aqua>Getting paid"
+      lore:
+        - "<gray>The employer releases the money"
+        - "<gray>once they mark the job done."
+    abandon-title: "<dark_gray>Quit this job?"
+    abandon-info:
+      name: "<red>Quit job for {player}"
+      lore:
+        - "<gray>{player} gets their {amount} back"
+    abandon-yes:
+      name: "<red><bold>Quit job"
+      lore:
+        - "<gray>{player} will be refunded."
+
+  # ---- blackjack
+  blackjack:
+    bet-title: "<dark_gray>Blackjack - place your bet"
+    game-title: "<dark_gray>Blackjack"
+    chip:
+      name: "<gold><bold>{amount} chip"
+      lore:
+        - "<green>Left-click: add"
+        - "<red>Right-click: remove"
+    current-bet:
+      name: "<gold><bold>Bet: {bet}"
+      lore:
+        - "<gray>Min {min} - Max {max}"
+        - "<gray>Your balance: <gold>{balance}"
+    min:
+      name: "<gray>Minimum bet ({amount})"
+    max:
+      name: "<light_purple>All in <gray>(up to max)"
+    deal:
+      name: "<green><bold>DEAL ({bet})"
+      lore:
+        - "<gray>Click to start the hand"
+    rules:
+      name: "<aqua><bold>Rules"
+      lore:
+        - "<gray>Get closer to 21 than the dealer"
+        - "<gray>without going over."
+        - "<gray>Blackjack pays 3:2, wins pay 1:1."
+        - "<gray>Dealer stands on 17."
+        - "<gray>Bets: {min} - {max}"
+    card-red: "<red><bold>{card}"
+    card-black: "<white><bold>{card}"
+    card-lore:
+      - "<gray>Worth {value}"
+    hidden:
+      name: "<dark_gray><bold>??"
+      lore:
+        - "<gray>Dealer's hidden card"
+    dealer:
+      name: "<red><bold>Dealer: {total}"
+    you:
+      name: "<green><bold>You: {total}"
+      lore:
+        - "<gray>Bet: <gold>{bet}"
+    hit:
+      name: "<green><bold>HIT"
+      lore:
+        - "<gray>Take another card"
+    stand:
+      name: "<red><bold>STAND"
+      lore:
+        - "<gray>Keep your hand, dealer plays"
+    double:
+      name: "<gold><bold>DOUBLE DOWN"
+      lore:
+        - "<gray>Bet another {amount},"
+        - "<gray>take exactly one card, then stand"
+    bet-info:
+      name: "<gold>Bet: {bet}"
+    result-blackjack:
+      name: "<gold><bold>BLACKJACK! +{profit}"
+    result-win:
+      name: "<green><bold>YOU WIN! +{profit}"
+    result-push:
+      name: "<yellow><bold>PUSH - bet returned"
+    result-lose:
+      name: "<red><bold>DEALER WINS - lost {bet}"
+    result-bust:
+      name: "<red><bold>BUST - lost {bet}"
+    again:
+      name: "<green><bold>Play again ({bet})"
+    change-bet:
+      name: "<gold>Change bet"
+    leave:
+      name: "<gray>Leave table"
+
+  # ---- /settings
+  settings:
+    title: "<dark_gray>Your settings"
+    status:
+      enabled:
+        name: "<green><bold>ON"
+        lore:
+          - "<gray>Click to turn off"
+      disabled:
+        name: "<red><bold>OFF"
+        lore:
+          - "<gray>Click to turn on"
+    pvp:
+      enabled:
+        name: "<red><bold>PvP: ON"
+        lore:
+          - "<gray>Other players with PvP on"
+          - "<gray>can attack you."
+          - ""
+          - "<yellow>Click to turn off"
+      disabled:
+        name: "<green><bold>PvP: OFF"
+        lore:
+          - "<gray>Nobody can attack you,"
+          - "<gray>and you can't attack anyone."
+          - ""
+          - "<yellow>Click to turn on"
+    keepinv:
+      enabled:
+        name: "<green><bold>Keep inventory: ON"
+        lore:
+          - "<gray>You keep your items and"
+          - "<gray>levels when you die."
+          - ""
+          - "<yellow>Click to turn off"
+      disabled:
+        name: "<red><bold>Keep inventory: OFF"
+        lore:
+          - "<gray>You drop your items"
+          - "<gray>when you die."
+          - ""
+          - "<yellow>Click to turn on"
+    scoreboard:
+      enabled:
+        name: "<aqua><bold>Scoreboard: shown"
+        lore:
+          - "<gray>The sidebar on the right."
+          - ""
+          - "<yellow>Click to hide"
+      disabled:
+        name: "<gray><bold>Scoreboard: hidden"
+        lore:
+          - "<gray>The sidebar on the right."
+          - ""
+          - "<yellow>Click to show"
+    nick:
+      none:
+        name: "<gold><bold>Nickname"
+        lore:
+          - "<gray>You don't have a nickname."
+          - "<gray>Colours, bold, italic and hex"
+          - "<gray>(&&#FF8800) are allowed."
+          - ""
+          - "<yellow>Click to choose one"
+      set:
+        name: "<gold><bold>Nickname"
+        lore:
+          - "<gray>Current: <reset>{nick}"
+          - "<gray>Real name: <white>{player}"
+          - ""
+          - "<yellow>Left-click to change"
+          - "<yellow>Right-click to remove"
+      hint:
+        name: "<gold>Colour codes"
+        lore:
+          - "<black>&&0 <dark_blue>&&1 <dark_green>&&2 <dark_aqua>&&3 <dark_red>&&4 <dark_purple>&&5 <gold>&&6 <gray>&&7"
+          - "<dark_gray>&&8 <blue>&&9 <green>&&a <aqua>&&b <red>&&c <light_purple>&&d <yellow>&&e <white>&&f"
+          - "<white><bold>&&l</bold> <italic>&&o</italic> <underlined>&&n</underlined> <strikethrough>&&m</strikethrough> <reset><white>&&r <gray>reset"
+          - "<#FF8800>&&#FF8800 <gray>any hex colour"
+          - "<gray>Also: /nick, /resetnick, /realname"
+    close:
+      name: "<red>Close"
